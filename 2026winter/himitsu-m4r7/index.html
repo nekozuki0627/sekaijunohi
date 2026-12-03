@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="mon.png"><title>盗賊の ひみつ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@700&display=swap">
+<style>*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:#0d0a08;color:#f6e7c8;font:700 18px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}[hidden]{display:none!important}
+#a{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}#a img{width:min(64vw,270px)}h1{font:400 32px/1.5 "Yusei Magic",sans-serif}
+button{font:400 24px/1 "Yusei Magic",sans-serif;background:#deb86e;color:#2a1a0c;border:0;border-radius:4px;padding:19px 44px;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#b{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-bottom:34px}
+.p{position:relative;width:100%;max-width:520px;height:min(43svh,400px);overflow:hidden;flex:none}.p img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;transform-origin:50% 100%;animation:n 2.4s ease-in-out infinite}.p:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 78%,#0d0a08)}
+@keyframes n{0%,100%{transform:scale(1.01)}50%{transform:scale(1.03)}}
+#w{width:min(92vw,480px);list-style:none;padding:14px 0 0;text-align:center;font:400 min(5.3vw,23px)/1.62 "Yusei Magic",sans-serif}#w li{color:#d9c8a5;transition:color .2s}#w li.z{font-size:min(9vw,40px);line-height:1.32;letter-spacing:.06em;color:#ffd98c}#w li.f{margin-top:8px}#w li.on{color:#fff;text-shadow:0 0 14px #ffb347}
+.t{width:min(92vw,480px);margin-top:14px;padding-top:12px;border-top:1px solid #6b5533;font-size:16px;text-align:center}
+#r{margin-top:18px;font-size:20px;padding:15px 30px}@media(prefers-reduced-motion:reduce){.p img{animation:none}}</style></head><body>
+<section id="a"><img src="mon.png" alt="金貨を持った盗賊の紋章"><h1>盗賊の ひみつ</h1><p>音が 出るよ。耳を すまして 聞こう。</p><button id="s" type="button">話を 聞く</button></section>
+<main id="b" hidden><div class="p"><img src="touzoku.jpg" alt="空のびんを持って、ないしょの合図をする盗賊"></div><ul id="w"></ul>
+<p class="t">なぞを といて、その場所へ 行こう。<br>見つけた物は <b>1つだけ</b> 持って、2階の控え室へ！</p>
+<button id="r" type="button">もう一度 聞く</button></main>
+<script>
+const $=q=>document.getElementById(q),A=new Audio("koe.mp3");A.preload="auto";
+const L=[[2.2,"うわぁ…… うめぇ！"],[5.15,"いやぁ、うまい 酒だった！"],[8.05,"じゃあ、かくし場所を 教えてやるよ。"],[11.7,"あさけんなさけ","z f"],[13.9,"いばさけんのう","z"],[15.85,"さけら","z"],[17.7,"ん〜…… ヒント？","f"],[20.25,"さけは オレが ぜんぶ のんじまったぜ。"]];
+const E=L.map(x=>{const e=document.createElement("li");e.textContent=x[1];if(x[2])e.className=x[2];$("w").append(e);return e});
+function tick(){let i=-1;L.forEach((x,n)=>{if(A.currentTime>=x[0])i=n});const on=!A.paused&&!A.ended;E.forEach((e,n)=>e.classList.toggle("on",on&&n===i));if(on)requestAnimationFrame(tick)}
+function go(){$("a").hidden=true;$("b").hidden=false;A.currentTime=0;A.play().then(tick).catch(()=>{})}
+$("s").addEventListener("click",()=>scrollTo(0,0));A.addEventListener("ended",tick);$("s").addEventListener("click",go);$("r").addEventListener("click",go);
+</script></body></html>
