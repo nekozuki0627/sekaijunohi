@@ -7,10 +7,10 @@ input{width:100%;max-width:330px;font:700 28px/1 "Zen Maru Gothic",sans-serif;te
 #b{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-bottom:34px}
 .p{position:relative;width:100%;max-width:520px;height:min(38svh,400px);overflow:hidden;flex:none}.p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform-origin:50% 100%;animation:n 2.4s ease-in-out infinite}.p:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 78%,#0d0a08)}
 @keyframes n{0%,100%{transform:scale(1.01)}50%{transform:scale(1.03)}}
-#w{width:min(92vw,480px);list-style:none;padding:14px 0 0;text-align:center;font:400 min(4.9vw,22px)/1.75 "Yusei Magic",sans-serif;color:#d9c8a5}#w li{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}#w li.v{opacity:1;transform:none}#w .g{color:#a89574;font-size:min(4.4vw,19px)}#w .z{font-size:min(8.3vw,38px);line-height:1.5;color:#ffd98c;margin:6px 0}
+#w{width:min(92vw,480px);list-style:none;padding:14px 0 0;text-align:center;font:400 min(4.9vw,22px)/1.75 "Yusei Magic",sans-serif;color:#d9c8a5}#w li{transition:color .2s,text-shadow .2s}#w li.on{color:#fff;text-shadow:0 0 14px #ffb347}#w .z.on{color:#fff3c4}#w .g{color:#a89574;font-size:min(4.4vw,19px)}#w .z{font-size:min(8.3vw,38px);line-height:1.5;color:#ffd98c;margin:6px 0}
 .t{width:min(92vw,480px);margin-top:18px;padding-top:12px;border-top:1px solid #6b5533;font-size:16px;text-align:center}
-@media(prefers-reduced-motion:reduce){.p img{animation:none}#w li{transition:none}}</style></head><body>
-<form id="a"><img src="mon.png?v=2" alt="紋章"><h1>ドラゴンの 手紙</h1><p>指令書の 詩の あいことばを、<br>ひらがなで 入れよう。</p><input id="i" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="あいことば"><button>ひらく</button><p id="e" role="alert"></p></form>
+#r{margin-top:18px;font-size:20px;padding:15px 30px}@media(prefers-reduced-motion:reduce){.p img{animation:none}#w li{transition:none}}</style></head><body>
+<form id="a"><img src="mon.png?v=2" alt="紋章"><h1>ドラゴンの 手紙</h1><p>指令書の 詩の あいことばを、<br>ひらがなで 入れよう。<br>（音が 出るよ）</p><input id="i" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="あいことば"><button>ひらく</button><p id="e" role="alert"></p></form>
 <main id="b" hidden><div class="p"><img src="ryu.jpg?v=2" alt="ほほえむ 小さなドラゴン"></div><ul id="w">
 <li>よく ここまで <ruby>来<rt>き</rt></ruby>たね、<ruby>人間<rt>にんげん</rt></ruby>の <ruby>子<rt>こ</rt></ruby>。</li>
 <li><ruby>僕<rt>ぼく</rt></ruby>の <ruby>竜<rt>りゅう</rt></ruby>の <ruby>花<rt>はな</rt></ruby>は、<br><ruby>獣人<rt>じゅうじん</rt></ruby>ショップの <ruby>獣人<rt>じゅうじん</rt></ruby>に あずけてあるんだ。</li>
@@ -20,13 +20,17 @@ input{width:100%;max-width:330px;font:700 28px/1 "Zen Maru Gothic",sans-serif;te
 <li class="z">「はなを ください」</li>
 <li><ruby>文字<rt>もじ</rt></ruby>は、<ruby>獣人<rt>じゅうじん</rt></ruby>ショップの<br><ruby>早見表<rt>はやみひょう</rt></ruby>を <ruby>見<rt>み</rt></ruby>ると いいぞ。</li>
 <li class="g">たのんだよ。</li></ul>
-<p class="t">2階の <b>「獣人ショップ」</b>へ いこう！<br>青い 宝石箱の 手紙に <b>魔法文字</b>で 書いて、<br>獣人に わたしてね。</p></main>
+<p class="t">2階の <b>「獣人ショップ」</b>へ いこう！<br>青い 宝石箱の 手紙に <b>魔法文字</b>で 書いて、<br>獣人に わたしてね。</p><button id="r" type="button">もう一度 聞く</button></main>
 <script>
-const $=q=>document.getElementById(q);
+const $=q=>document.getElementById(q),A=new Audio("koe.mp3?v=1");A.preload="auto";
+const T=[0.36,4.22,9.02,12.52,17.78,23.54,25.74,29.54];let E=[];
 const H=["bab7103aa6116afc1c048db632f738d66ff952dfba83e4283b48a7f3f2cd05d7"];
 const nz=s=>s.normalize("NFKC").replace(/[\s　。、.!！「」]/g,"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const hx=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("toba-"+s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
-function go(){$("a").hidden=true;$("b").hidden=false;[...$("w").children].forEach((e,n)=>setTimeout(()=>e.classList.add("v"),400+n*1100))}
-$("a").addEventListener("submit",async v=>{v.preventDefault();const s=nz($("i").value);if(!s)return;
+function tick(){let i=-1;T.forEach((t,n)=>{if(A.currentTime>=t)i=n});const on=!A.paused&&!A.ended;E.forEach((e,n)=>e.classList.toggle("on",on&&n===i));if(on)requestAnimationFrame(tick)}
+function play(){A.currentTime=0;A.muted=false;A.play().then(tick).catch(()=>{})}
+function go(){E=[...$("w").children];$("a").hidden=true;$("b").hidden=false;play()}
+A.addEventListener("ended",tick);$("r").addEventListener("click",play);
+$("a").addEventListener("submit",async v=>{v.preventDefault();const s=nz($("i").value);if(!s)return;A.muted=true;A.play().then(()=>{if(A.muted){A.pause();A.currentTime=0}}).catch(()=>{});
 if(H.includes(await hx(s))){$("i").blur();scrollTo(0,0);go()}else{$("e").textContent="……うーん、ちがうみたい。指令書の 詩の、いちばん上の 字を たてに 読んでみて。";$("i").select()}});
 </script></body></html>
