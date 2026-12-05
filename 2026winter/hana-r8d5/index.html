@@ -12,13 +12,13 @@ input{width:100%;max-width:330px;font:700 28px/1 "Zen Maru Gothic",sans-serif;te
 @media(prefers-reduced-motion:reduce){.p img{animation:none}#w li{transition:none}}</style></head><body>
 <form id="a"><img src="mon.png" alt="紋章"><h1>ドラゴンの 手紙</h1><p>指令書の 詩の あいことばを、<br>ひらがなで 入れよう。</p><input id="i" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="あいことば"><button>ひらく</button><p id="e" role="alert"></p></form>
 <main id="b" hidden><div class="p"><img src="ryu.jpg?v=2" alt="ほほえむ 小さなドラゴン"></div><ul id="w">
-<li>よく ここまで <ruby>来<rt>き</rt></ruby>たな、<ruby>人間<rt>にんげん</rt></ruby>の <ruby>子<rt>こ</rt></ruby>よ。</li>
-<li>わしの <ruby>竜<rt>りゅう</rt></ruby>の <ruby>花<rt>はな</rt></ruby>は、<br><ruby>獣人<rt>じゅうじん</rt></ruby>ショップの <ruby>獣人<rt>じゅうじん</rt></ruby>に あずけてある。</li>
-<li>だが <ruby>獣人<rt>じゅうじん</rt></ruby>は、<ruby>人間<rt>にんげん</rt></ruby>の <ruby>言葉<rt>ことば</rt></ruby>が わからぬ。</li>
-<li><ruby>魔法文字<rt>まほうもじ</rt></ruby>で、こう <ruby>書<rt>か</rt></ruby>いて わたすのじゃ。</li>
+<li>よく ここまで <ruby>来<rt>き</rt></ruby>たね、<ruby>人間<rt>にんげん</rt></ruby>の <ruby>子<rt>こ</rt></ruby>。</li>
+<li><ruby>僕<rt>ぼく</rt></ruby>の <ruby>竜<rt>りゅう</rt></ruby>の <ruby>花<rt>はな</rt></ruby>は、<br><ruby>獣人<rt>じゅうじん</rt></ruby>ショップの <ruby>獣人<rt>じゅうじん</rt></ruby>に あずけてあるんだ。</li>
+<li>でも <ruby>獣人<rt>じゅうじん</rt></ruby>は、<ruby>人間<rt>にんげん</rt></ruby>の <ruby>言葉<rt>ことば</rt></ruby>が わからない。</li>
+<li><ruby>魔法文字<rt>まほうもじ</rt></ruby>で、こう <ruby>書<rt>か</rt></ruby>いて わたしてね。</li>
 <li class="z">「はなを ください」</li>
-<li><ruby>文字<rt>もじ</rt></ruby>は、この <ruby>壁<rt>かべ</rt></ruby>の <ruby>早見表<rt>はやみひょう</rt></ruby>を <ruby>見<rt>み</rt></ruby>よ。</li>
-<li class="g">たのんだぞ。</li></ul>
+<li><ruby>文字<rt>もじ</rt></ruby>は、この <ruby>壁<rt>かべ</rt></ruby>の <ruby>早見表<rt>はやみひょう</rt></ruby>を <ruby>見<rt>み</rt></ruby>てね。</li>
+<li class="g">たのんだよ。</li></ul>
 <p class="t">手紙に <b>魔法文字</b>で 書いたら、<br>1階の <b>「獣人ショップ」</b>へ もっていこう！</p></main>
 <script>
 const $=q=>document.getElementById(q);
@@ -27,5 +27,5 @@ const nz=s=>s.normalize("NFKC").replace(/[\s　。、.!！「」]/g,"").replace(
 const hx=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("toba-"+s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
 function go(){$("a").hidden=true;$("b").hidden=false;[...$("w").children].forEach((e,n)=>setTimeout(()=>e.classList.add("v"),400+n*1100))}
 $("a").addEventListener("submit",async v=>{v.preventDefault();const s=nz($("i").value);if(!s)return;
-if(H.includes(await hx(s))){$("i").blur();scrollTo(0,0);go()}else{$("e").textContent="……ふむ、ちがうようじゃ。指令書の 詩の、いちばん上の 字を たてに 読んでみよ。";$("i").select()}});
+if(H.includes(await hx(s))){$("i").blur();scrollTo(0,0);go()}else{$("e").textContent="……うーん、ちがうみたい。指令書の 詩の、いちばん上の 字を たてに 読んでみて。";$("i").select()}});
 </script></body></html>
